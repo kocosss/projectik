@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Чат-бот поддержки</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <header class="chat-header">
+      <div class="header-title">
+        <span class="status-dot"></span>
+        <h1>Поддержка колледжа</h1>
+      </div>
+      <div class="header-buttons">
+        <span id="userLabel" class="user-label"></span>
+        <button id="clearBtn" class="btn btn-secondary" type="button">Очистить чат</button>
+        <button id="logoutBtn" class="btn btn-secondary" type="button">Выйти</button>
+      </div>
+    </header>
+
+    <main id="chatWindow" class="chat-window"></main>
+
+    <div id="typingIndicator" class="typing hidden">Бот печатает...</div>
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <form id="chatForm" class="chat-form">
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Напишите сообщение..."
+        autocomplete="off"
+        required
+      />
+      <button id="sendBtn" class="btn btn-primary" type="submit">Отправить</button>
+    </form>
+  </div>
+
+  <!-- Окно входа / регистрации -->
+  <div id="authModal" class="modal">
+    <div class="modal-box">
+      <h2 id="modalTitle">Вход в чат</h2>
+      <form id="authForm">
+        <input id="usernameInput" type="text" placeholder="Логин (от 3 символов)" required />
+        <input id="passwordInput" type="password" placeholder="Пароль (от 4 символов)" required />
+        <p id="authError" class="auth-error hidden"></p>
+        <button class="btn btn-primary w-100" type="submit">Продолжить</button>
+      </form>
+      <button id="switchModeBtn" class="link-btn" type="button">
+        Нет аккаунта? Зарегистрироваться
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
